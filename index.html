@@ -156,7 +156,7 @@
         <h1>Performance de Campanhas &mdash; Rancho CK</h1>
       </div>
     </div>
-    <div class="period">Período analisado<br><strong>25 nov &mdash; 16 dez 2026</strong><br><span style="color:var(--accent);">22 dias</span></div>
+    <div class="period">Período analisado<br><strong>25 nov &mdash; 16 dez 2026</strong><br><span style="color:var(--accent);">Período 1 &middot; 22 de 30 dias</span></div>
   </header>
 
   <nav class="top-nav" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));" aria-label="Navegação do relatório">
@@ -164,7 +164,7 @@
     <a href="#sec-metricas">Visão geral</a>
     <a href="#sec-campanha">Campanha</a>
     <a href="#sec-formatos">Formatos</a>
-    <a href="#sec-detalhe">Métricas por mês</a>
+    <a href="#sec-detalhe">Métricas por período</a>
     <a href="#sec-estrutura">Estrutura</a>
     <a href="#sec-top">Top 3 anúncios</a>
     <a href="#sec-anuncios">Anúncios do período</a>
@@ -190,7 +190,8 @@
   </div>
 
   <div class="panel stage-panel" id="sec-orcado">
-    <div class="panel-head"><h2>1 - Orçado x Realizado</h2><span class="note">mês 1 &middot; 25/11 &mdash; 24/12/2026</span></div>
+    <div class="panel-head"><h2>1 - Orçado x Realizado</h2><span class="note">período 1 &middot; 25/11 &mdash; 24/12/2026</span></div>
+    <div style="margin-bottom:12px;padding:12px 16px;border:1px solid var(--accent);border-left-width:4px;border-radius:8px;background:rgba(255,122,61,0.10);font-size:13px;"><strong style="color:var(--accent);">Observação:</strong> Orçamento Bruto mês previsto: <strong style="font-family:var(--mono);">R$ 600,00</strong></div>
     <div class="stage-card-row" id="budgetCards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));"></div>
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin:22px 0 10px;">
       <span style="font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;">Investimento realizado x orçamento líquido</span>
@@ -242,9 +243,9 @@
   </div>
 
   <div class="panel" id="sec-detalhe">
-    <div class="panel-head"><h2>9 - Detalhamento mensal por métrica</h2><span class="note">12 métricas</span></div>
+    <div class="panel-head"><h2>9 - Detalhamento por período</h2><span class="note">12 métricas</span></div>
     <div id="metricDetail"></div>
-    <div class="foot-note">Nov/26 = 25&ndash;30/11 (6 dias) &middot; Dez/26 = 01&ndash;16/12 (16 dias, mês em andamento). Alcance e Frequência por mês dependem do valor do Gerenciador para cada mês e ficam como "a informar" até lá.</div>
+    <div class="foot-note">Os períodos vão do dia 25 ao dia 24 do mês seguinte. Período 1 = 25/11 a 24/12/2026, em andamento (dados até 16/12). Alcance e Frequência = valores reais do Gerenciador para o período.</div>
   </div>
 
   <div class="panel">
@@ -306,9 +307,9 @@
 const RAW = [{"d": "2026-11-25", "spend": 5.14, "imp": 2588, "reach": 2513, "link": 0, "views": 2431, "eng": 240, "plays": 2373, "thru": 14, "p75": 2, "p100": 0, "conv": 0}, {"d": "2026-11-26", "spend": 18.11, "imp": 9743, "reach": 9559, "link": 11, "views": 9661, "eng": 806, "plays": 4168, "thru": 53, "p75": 54, "p100": 17, "conv": 0}, {"d": "2026-11-27", "spend": 16.36, "imp": 8073, "reach": 8061, "link": 7, "views": 8022, "eng": 558, "plays": 3075, "thru": 43, "p75": 40, "p100": 22, "conv": 0}, {"d": "2026-11-28", "spend": 19.25, "imp": 9502, "reach": 9050, "link": 9, "views": 9404, "eng": 403, "plays": 3640, "thru": 22, "p75": 12, "p100": 6, "conv": 0}, {"d": "2026-11-29", "spend": 25.02, "imp": 13241, "reach": 13151, "link": 10, "views": 12745, "eng": 1045, "plays": 9284, "thru": 94, "p75": 32, "p100": 17, "conv": 0}, {"d": "2026-11-30", "spend": 5.01, "imp": 2747, "reach": 2727, "link": 4, "views": 2619, "eng": 259, "plays": 2061, "thru": 21, "p75": 6, "p100": 4, "conv": 0}, {"d": "2026-12-01", "spend": 14.0, "imp": 9584, "reach": 9504, "link": 5, "views": 9135, "eng": 891, "plays": 6258, "thru": 70, "p75": 22, "p100": 14, "conv": 1}, {"d": "2026-12-02", "spend": 18.12, "imp": 12486, "reach": 12322, "link": 8, "views": 11867, "eng": 1332, "plays": 10155, "thru": 108, "p75": 36, "p100": 24, "conv": 0}, {"d": "2026-12-03", "spend": 14.1, "imp": 10931, "reach": 10737, "link": 3, "views": 10301, "eng": 1152, "plays": 10005, "thru": 77, "p75": 20, "p100": 9, "conv": 0}, {"d": "2026-12-04", "spend": 13.07, "imp": 9593, "reach": 9254, "link": 7, "views": 9085, "eng": 941, "plays": 8298, "thru": 78, "p75": 21, "p100": 8, "conv": 0}, {"d": "2026-12-05", "spend": 14.07, "imp": 9456, "reach": 9042, "link": 4, "views": 9134, "eng": 776, "plays": 5310, "thru": 59, "p75": 24, "p100": 11, "conv": 0}, {"d": "2026-12-06", "spend": 20.08, "imp": 14550, "reach": 13650, "link": 25, "views": 14351, "eng": 423, "plays": 4889, "thru": 44, "p75": 7, "p100": 6, "conv": 0}, {"d": "2026-12-07", "spend": 0.0, "imp": 0, "reach": 0, "link": 0, "views": 0, "eng": 0, "plays": 0, "thru": 0, "p75": 0, "p100": 0, "conv": 0}, {"d": "2026-12-08", "spend": 7.03, "imp": 3732, "reach": 3630, "link": 6, "views": 3741, "eng": 8, "plays": 0, "thru": 0, "p75": 0, "p100": 0, "conv": 0}, {"d": "2026-12-09", "spend": 21.35, "imp": 14319, "reach": 13658, "link": 9, "views": 14341, "eng": 12, "plays": 0, "thru": 0, "p75": 0, "p100": 0, "conv": 0}, {"d": "2026-12-10", "spend": 21.99, "imp": 14751, "reach": 14194, "link": 17, "views": 14695, "eng": 245, "plays": 1732, "thru": 21, "p75": 11, "p100": 5, "conv": 0}, {"d": "2026-12-11", "spend": 19.44, "imp": 11621, "reach": 11042, "link": 21, "views": 11640, "eng": 32, "plays": 30, "thru": 0, "p75": 0, "p100": 0, "conv": 0}, {"d": "2026-12-12", "spend": 22.08, "imp": 13082, "reach": 12371, "link": 23, "views": 13081, "eng": 31, "plays": 4, "thru": 0, "p75": 0, "p100": 0, "conv": 0}, {"d": "2026-12-13", "spend": 19.51, "imp": 12777, "reach": 12267, "link": 6, "views": 12739, "eng": 10, "plays": 31, "thru": 1, "p75": 1, "p100": 0, "conv": 0}, {"d": "2026-12-14", "spend": 2.65, "imp": 1857, "reach": 1823, "link": 3, "views": 1575, "eng": 104, "plays": 402, "thru": 7, "p75": 4, "p100": 4, "conv": 0}, {"d": "2026-12-15", "spend": 8.63, "imp": 5536, "reach": 5448, "link": 5, "views": 5552, "eng": 11, "plays": 0, "thru": 0, "p75": 0, "p100": 0, "conv": 0}, {"d": "2026-12-16", "spend": 20.53, "imp": 13304, "reach": 12772, "link": 19, "views": 13326, "eng": 22, "plays": 0, "thru": 0, "p75": 0, "p100": 0, "conv": 0}];
 const ADS = [{"cod": "01", "spend": 17.11, "imp": 10710, "views": 9921, "eng": 1503, "link": 4, "ativo": false, "fmt": "Vídeo", "titulo": "NutriPaulaDias · vídeo 1 (62s)", "post": "Post"}, {"cod": "02", "spend": 62.19, "imp": 41820, "views": 39653, "eng": 4290, "link": 25, "ativo": false, "fmt": "Vídeo", "titulo": "NutriPaulaDias · vídeo 2 (47s)", "post": "Post"}, {"cod": "03", "spend": 46.85, "imp": 25598, "views": 25343, "eng": 1931, "link": 23, "ativo": false, "fmt": "Vídeo", "titulo": "Carne 1 (18s)", "post": "Dark"}, {"cod": "04", "spend": 56.18, "imp": 34365, "views": 33837, "eng": 1102, "link": 41, "ativo": false, "fmt": "Vídeo", "titulo": "NutriPaulaDias 3 (54s) · WhatsApp", "post": "Dark"}, {"cod": "05", "spend": 20.59, "imp": 12779, "views": 12770, "eng": 6, "link": 5, "ativo": false, "fmt": "Imagem", "titulo": "Tem combinações...", "post": "26/11"}, {"cod": "07", "spend": 27.32, "imp": 17356, "views": 17372, "eng": 15, "link": 12, "ativo": false, "fmt": "Imagem", "titulo": "No Rancho CK, você encontra...", "post": "04/12"}, {"cod": "08", "spend": 19.35, "imp": 12112, "views": 12130, "eng": 21, "link": 13, "ativo": false, "fmt": "Imagem", "titulo": "Um brinde com sabor de oportunidade", "post": "06/12"}, {"cod": "09", "spend": 9.52, "imp": 6669, "views": 6399, "eng": 281, "link": 13, "ativo": false, "fmt": "Vídeo", "titulo": "Carnes 2 (25s)", "post": "Dark"}, {"cod": "10", "spend": 1.53, "imp": 1135, "views": 1077, "eng": 65, "link": 1, "ativo": false, "fmt": "Vídeo", "titulo": "Carnes 3 (32s)", "post": "Dark"}, {"cod": "11", "spend": 18.24, "imp": 11287, "views": 11274, "eng": 23, "link": 20, "ativo": false, "fmt": "Imagem", "titulo": "O bife do Vazio", "post": "09/12"}, {"cod": "12", "spend": 17.76, "imp": 10969, "views": 10960, "eng": 31, "link": 21, "ativo": false, "fmt": "Imagem", "titulo": "Sol, Calor e Norteña", "post": "10/12"}, {"cod": "13", "spend": 22.8, "imp": 14673, "views": 14705, "eng": 24, "link": 17, "ativo": true, "fmt": "Imagem", "titulo": "Doce na medida", "post": "12/12"}, {"cod": "14", "spend": 2.28, "imp": 1479, "views": 1482, "eng": 6, "link": 5, "ativo": true, "fmt": "Imagem", "titulo": "Presentear também...", "post": "14/12"}, {"cod": "15", "spend": 3.82, "imp": 2520, "views": 2521, "eng": 3, "link": 2, "ativo": true, "fmt": "Imagem", "titulo": "Costela", "post": "16/12"}];
 const THUMBS = []; // códigos com capa em assets/thumbs/ad-<código>.jpg
-const REACH_CFG = {periodo:{reach:93428,freq:2.18}, nov:{reach:null,freq:null}, dez:{reach:null,freq:null}}; // reais do Gerenciador
-const months = ['Nov/26','Dez/26'], mkeys = ['nov','dez'];
-const monthRows = [RAW.filter(r=>r.d<'2026-12-01'), RAW.filter(r=>r.d>='2026-12-01')];
+const REACH_CFG = {periodo:{reach:93428,freq:2.18}, p1:{reach:93428,freq:2.18}}; // reais do Gerenciador
+const months = ['Período 1 · 25/11 – 24/12'], mkeys = ['p1'];
+const monthRows = [RAW.filter(r=>r.d>='2026-11-25'&&r.d<='2026-12-24')];
 function agg(rows){
   const o={spend:0,imp:0,link:0,views:0,eng:0,plays:0,thru:0,p75:0,p100:0,conv:0};
   rows.forEach(r=>{for(const k in o) o[k]+=r[k];});
@@ -408,19 +409,19 @@ document.getElementById('adsNote').textContent = ADS.length+' anúncios · 25/11
 
 
 (function(){
-  const bruto=600, IMPOSTOS=0.122, diasMes=30;
+  const bruto=400, IMPOSTOS=0.122, diasMes=30;
   const liq=Math.round(bruto*(1-IMPOSTOS)*100)/100, dias=RAW.length, previsto=liq*dias/diasMes, real=t.spend;
   const pf=v=>v.toFixed(1).replace('.',',')+'%';
   document.getElementById('budgetCards').innerHTML=[
-    ['Orçado bruto / mês',fmtMoney2(bruto),'accent',''],
-    ['Orçado líquido / mês',fmtMoney2(liq),'accent',fmtMoney2(liq/diasMes)+'/dia'],
+    ['Orçado bruto / período',fmtMoney2(bruto),'accent',''],
+    ['Orçado líquido / período',fmtMoney2(liq),'accent',fmtMoney2(liq/diasMes)+'/dia'],
     ['Realizado · 25/11 – 16/12',fmtMoney2(real),'green',fmtMoney2(real/dias)+'/dia'],
     ['Realizado ÷ orçado líquido',pf(real/liq*100),'','']
   ].map(c=>`<div class="stage-card"><div class="label">${c[0]}</div><div class="value ${c[2]}"><span class="scard-num">${c[1]}</span></div>${c[3]?`<div class="scard-note" style="margin-top:6px;">${c[3]}</div>`:''}</div>`).join('');
   document.getElementById('budgetSummary').innerHTML='<strong style="color:var(--accent-2);">'+fmtMoney2(real)+'</strong> realizados · '+fmtMoney2(liq-real)+' a investir · '+pf(real/liq*100);
   document.getElementById('budgetFill').style.width=Math.min(real/liq*100,100)+'%';
   document.getElementById('budgetMark').style.left=(dias/diasMes*100)+'%';
-  document.getElementById('budgetFoot').innerHTML='Comparação pelo <strong>valor líquido</strong> (bruto menos 12,2% de impostos), porque o gasto do Gerenciador não inclui impostos. Em '+dias+' de '+diasMes+' dias, o previsto seria '+fmtMoney2(previsto)+' (marca laranja na barra); o realizado está em '+pf(real/previsto*100)+' desse valor ('+fmtMoney2(previsto-real)+' abaixo). Para usar todo o orçamento até 24/12, seriam '+fmtMoney2((liq-real)/(diasMes-dias))+'/dia nos '+(diasMes-dias)+' dias restantes.';
+  document.getElementById('budgetFoot').innerHTML='Comparação pelo <strong>valor líquido</strong> (bruto menos 12,2% de impostos), porque o gasto do Gerenciador não inclui impostos. Em '+dias+' de '+diasMes+' dias, o previsto seria '+fmtMoney2(previsto)+' (marca laranja na barra); o realizado está em '+pf(real/previsto*100)+' desse valor ('+fmtMoney2(Math.abs(previsto-real))+(real>previsto?' acima':' abaixo')+'). Para usar todo o orçamento até 24/12, seriam '+fmtMoney2((liq-real)/(diasMes-dias))+'/dia nos '+(diasMes-dias)+' dias restantes.';
 })();
 (function(){
   const b=document.getElementById('toTop');
