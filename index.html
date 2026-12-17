@@ -217,7 +217,7 @@
     <canvas id="dailyChart" height="90"></canvas>
   </div>
   <div class="panel">
-    <div class="panel-head"><h2>5 - Engajamento e Reproduções de vídeo - por dia</h2><span class="note">diário</span></div>
+    <div class="panel-head"><h2>5 - Investimento vs Alcance - por dia</h2><span class="note">diário</span></div>
     <canvas id="engChart" height="90"></canvas>
   </div>
 
@@ -245,7 +245,7 @@
   <div class="panel" id="sec-detalhe">
     <div class="panel-head"><h2>9 - Detalhamento por período</h2><span class="note">12 métricas</span></div>
     <div id="metricDetail"></div>
-    <div class="foot-note">Os períodos vão do dia 25 ao dia 24 do mês seguinte. Período 1 = 25/11 a 24/12/2026, em andamento (dados até 16/12). Alcance e Frequência = valores reais do Gerenciador para o período.</div>
+    <div class="foot-note">Os períodos vão do dia 25 ao dia 24 do mês seguinte. Período 1 = 25/11 a 24/12/2026, em andamento (dados até 16/12). As curvas são diárias. Alcance e Frequência: a curva mostra o valor de cada dia e o número é o valor real do período no Gerenciador (os dias não são somáveis).</div>
   </div>
 
   <div class="panel">
@@ -318,7 +318,7 @@ function agg(rows){
 }
 const t = Object.assign(agg(RAW), REACH_CFG.periodo);
 const M = monthRows.map((rows,i)=>Object.assign(agg(rows), REACH_CFG[mkeys[i]]));
-const D = RAW.map(r=>agg([r]));
+const D = RAW.map(r=>Object.assign(agg([r]),{reach:r.reach,freq:r.reach?r.imp/r.reach:0}));
 function fmtMoney2(v){return 'R$ ' + Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function fmtNum(v){return Number(v).toLocaleString('pt-BR',{maximumFractionDigits:0});}
 const pct2 = v => v.toFixed(2).replace('.',',')+'%';
@@ -358,7 +358,7 @@ function dual(id, a, b){
 }
 dual('trendChart',['Investimento (R$)','spend'],['Visualizações','views']);
 dual('dailyChart',['Impressões','imp'],['Cliques no link','link']);
-dual('engChart',['Engajamento','eng'],['Reproduções de vídeo','plays']);
+dual('engChart',['Investimento (R$)','spend'],['Alcance','reach']);
 
 document.getElementById('stageCards').innerHTML = [
   ['Valor Gasto',fmtMoney2(t.spend)],['Alcance',fmtNum(t.reach)],['Impressões',fmtNum(t.imp)],
@@ -380,10 +380,10 @@ new Chart(document.getElementById('fmtChart'), {type:'doughnut',
 
 document.getElementById('metricDetail').innerHTML = kpis.map((k,i)=>`
   <div class="metric-row"><div class="metric-row-head"><h3>${k.label}</h3><span class="total">total: ${k.value}</span></div>
-    ${k.noDaily?'':`<div class="metric-chart-wrap"><canvas id="metricChart${i}"></canvas></div>`}
+    <div class="metric-chart-wrap"><canvas id="metricChart${i}"></canvas></div>
     <table class="metric-legend"><tr>${months.map(m=>`<td class="month">${m}</td>`).join('')}</tr>
     <tr>${M.map(m=>`<td>${m[k.k]==null?'a informar':k.fmt(m[k.k])}</td>`).join('')}</tr></table></div>`).join('');
-kpis.forEach((k,i)=>{ if(!k.noDaily) sparkline('metricChart'+i, D.map(d=>d[k.k]), k.color, 70); });
+kpis.forEach((k,i)=>sparkline('metricChart'+i, D.map(d=>d[k.k]), k.color, 70));
 
 const BLOCOS = [['Maior investimento','spend',O,fmtMoney2],['Mais visualizações','views',G,fmtNum],['Maior engajamento','eng','#22d3ee',fmtNum]];
 const NOMES = {spend:'investimento',views:'visualizações',eng:'engajamento'};
